@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lavaäsh | Content Editor</title><link rel="stylesheet" href="/style.css"><script type="module" src="/staff/content.js"></script></head>
+<body><main class="shell staff content-admin">
+<nav class="staff-nav" aria-label="Admin"><a href="/staff">Orders</a><a href="/">View website</a></nav>
+<h1>Website content</h1><p id="editor-status" role="status">Loading the menu…</p>
+<div id="editors" hidden>
+<section class="editor-panel" id="hero-editor"><h2>Hero</h2>
+<p class="caption">Add any menu item, then set its position in the rotation.</p>
+<form id="hero-lineup"><ol id="hero-order"></ol><label>Add to hero<select id="hero-candidates"></select></label><div class="editor-actions"><button type="button" class="plain" id="hero-add">Add to lineup</button><button class="dark">Save lineup</button></div><p id="hero-result" role="status"></p></form>
+<div id="hero-details"></div></section>
+<section class="editor-panel" id="offers-editor"><h2>Offers</h2><div id="offer-details"></div></section>
+<section class="editor-panel" id="menu-editor"><h2>Menu</h2><details class="category-editor"><summary>Add category</summary><form id="category-form"><label>Category name<input name="name" maxlength="60" required></label><button type="submit" class="dark">Save category</button><p id="category-result" role="status"></p></form></details><details class="category-editor"><summary>Show or hide a category</summary><form id="category-visibility"><label>Category<select name="category" required></select></label><label class="visibility-option"><input name="visible" type="checkbox"> Show category on website</label><p class="caption">Hiding a category also hides its foods from the menu and Hero. Offers that include those foods will be hidden too.</p><button type="submit" class="dark">Save visibility</button><p id="category-visibility-result" role="status"></p></form></details><div id="menu-details"></div></section>
+</div>
+<template id="editor-template">
+<div class="item-editor">
+<div class="editor-actions"><label class="editor-choose">Choose an item<select></select></label><button type="button" class="plain editor-new" hidden></button></div>
+<form class="editor-form" enctype="multipart/form-data">
+<fieldset>
+<legend class="visually-hidden">Edit item details</legend>
+<figure><img class="editor-image" alt="" width="600" height="400" hidden></figure>
+<div class="editor-fields"><h3></h3>
+<label class="editor-name">Name<input name="name" maxlength="100"></label>
+<label class="editor-category" hidden>Menu category<select name="section"></select></label>
+<label>New photo<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<p class="caption">JPG, PNG, or WebP. Up to 4 MB.</p>
+<label>Price (৳)<input name="price" type="number" min="1" max="99999" step="1" inputmode="numeric"></label>
+<p class="price-help caption">Leave blank to show MRP and disable online ordering for this item.</p>
+<label>Description<textarea name="description" rows="3" maxlength="280"></textarea></label>
+<div class="combo-editor" hidden><h4>Combo items</h4><div class="combo-lines"></div><div class="editor-actions"><label>Choose a menu item<select class="combo-choice"></select></label><button type="button" class="plain combo-add">Add to combo</button></div></div>
+<label class="editor-active" hidden><input name="active" type="checkbox"> <span class="editor-active-label">Show offer on website</span></label>
+<button class="dark" type="submit">Save changes</button><p class="editor-result" role="status"></p>
+</div>
+</fieldset>
+</form></div>
+</template></main></body></html>
